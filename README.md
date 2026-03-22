@@ -2,21 +2,21 @@
 
 PivotGraph is a single-file Python OSINT correlation and identity graph platform for collecting public-facing signals, scoring findings, preserving artifacts, and exporting investigation reports and graph data.
 
-It accepts multiple seed types, stores investigation state in SQLite, builds relationship graphs, and can optionally launch a local web UI for browsing cases and graph output. The current script is distributed as a single-file implementation targeting Python 3.9+. fileciteturn5file0 fileciteturn4file8
+It accepts multiple seed types, stores investigation state in SQLite, builds relationship graphs, and can optionally launch a local web UI for browsing cases and graph output. The current script is distributed as a single-file implementation targeting Python 3.9+.  
 
 ## What it does
 
-- Investigates usernames, emails, phone numbers, names, domains, IPs, wallets, and image URLs from the CLI. fileciteturn4file7
+- Investigates usernames, emails, phone numbers, names, domains, IPs, wallets, and image URLs from the CLI. 
 - Preserves collected HTML, JSON, and image artifacts on disk with SHA-256 hashes.
 - Stores investigations, seeds, findings, artifacts, nodes, and edges in SQLite.
 - Exports reports in JSON, CSV, Markdown, and HTML.
 - Exports graph data in GraphML, GEXF, and JSON.
 - Includes an optional local Flask web UI for case browsing, graph views, comparison, notes, and recurring infrastructure views.
-- Includes optional headless browser collection with Playwright when installed. fileciteturn4file5 fileciteturn4file8
+- Includes optional headless browser collection with Playwright when installed.  
 
 ## Status
 
-This repository should be treated as **v0.1 / experimental**. The script is functional, but the public repository should be used carefully, reviewed before live investigations, and tested against the sources you rely on. The current file also contains a first-run bootstrapper that attempts to install missing packages automatically. fileciteturn5file0
+This repository should be treated as **v0.1 / experimental**. The script is functional, but the public repository should be used carefully, reviewed before live investigations, and tested against the sources you rely on. The current file also contains a first-run bootstrapper that attempts to install missing packages automatically. 
 
 ## Repository layout
 
@@ -35,9 +35,9 @@ The script header states:
 
 - Python 3.9+
 - Required packages: `requests`, `beautifulsoup4`, `networkx`, `Pillow`
-- Optional packages: `phonenumbers`, `tldextract`, `imagehash` fileciteturn5file0
+- Optional packages: `phonenumbers`, `tldextract`, `imagehash` 
 
-The bootstrap package list in the current implementation also references `lxml`, `phonenumbers`, and `tldextract`, and can attempt installation automatically on first run. fileciteturn5file0
+The bootstrap package list in the current implementation also references `lxml`, `phonenumbers`, and `tldextract`, and can attempt installation automatically on first run. 
 
 ## Recommended setup
 
@@ -107,7 +107,7 @@ Launch the local web UI:
 python pivotgraph.py webui --host 127.0.0.1 --port 5555
 ```
 
-These commands reflect the usage examples and CLI structure in the uploaded script. fileciteturn5file0 fileciteturn4file7
+These commands reflect the usage examples and CLI structure in the uploaded script. 
 
 ## Supported seeds
 
@@ -120,7 +120,7 @@ PivotGraph supports these seed categories in the current code:
 - domain
 - ip
 - wallet
-- image fileciteturn5file0
+- image 
 
 ## Output
 
@@ -130,7 +130,7 @@ By default, PivotGraph creates local working directories next to the script:
 - `pg_reports`
 - `pg_data`
 
-The SQLite database is stored at `pg_data/pivotgraph.db`. fileciteturn5file0
+The SQLite database is stored at `pg_data/pivotgraph.db`. 
 
 ## Web UI
 
@@ -141,9 +141,9 @@ The script includes an optional Flask-based local interface with endpoints for:
 - timeline data
 - case notes
 - case comparison
-- recurring infrastructure views fileciteturn4file8
+- recurring infrastructure views 
 
-If Flask is not installed, the script prints an install hint instead of starting the UI. fileciteturn4file3
+If Flask is not installed, the script prints an install hint instead of starting the UI. 
 
 ## Operational notes
 
@@ -169,30 +169,6 @@ You are responsible for complying with:
 - platform terms of service
 - organizational policy
 - evidentiary handling requirements in your jurisdiction
-
-## Git hygiene
-
-Recommended `.gitignore` entries:
-
-```gitignore
-__pycache__/
-*.pyc
-.venv/
-pg_artifacts/
-pg_reports/
-pg_data/
-*.db
-playwright-report/
-```
-
-## Roadmap ideas
-
-- split the monolithic script into modules
-- add a pinned `requirements.txt`
-- add automated tests
-- add source health tests to CI
-- improve per-source parsers and rate-limit handling
-- separate public release mode from auto-bootstrap behavior
 
 ## Disclaimer
 
